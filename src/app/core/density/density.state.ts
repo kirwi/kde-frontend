@@ -17,7 +17,7 @@ const minDensity = computed(() => {
   return s.density.reduce((acc, curr) => acc < curr ? acc : curr)
 })
 
-const gridDims = computed(() => {
+const gridBounds = computed(() => {
   const s = densitySnapshot()
   if (!s) return null
   return [s.spec.minX, s.spec.maxX, s.spec.minY, s.spec.maxY]
@@ -29,12 +29,14 @@ const cellSize = computed(() => {
   return s.spec.cellSize
 })
 
-function replaceSnapshot(snapshot: DensitySnapshot) {
-  densitySnapshot.set(snapshot);
+const replaceSnapshot = (snapshot: DensitySnapshot)=> {
+  densitySnapshot.set(snapshot)
 }
 
 export const densityState = {
   densitySnapshot,
   hasDensity,
   replaceSnapshot,
+  gridBounds,
+  cellSize
 };
