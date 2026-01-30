@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ked-frontend": {
+    "kde-frontend": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ked-frontend:build:production"
+              "buildTarget": "kde-frontend:build:production"
             },
             "development": {
-              "buildTarget": "ked-frontend:build:development"
+              "buildTarget": "kde-frontend:build:development"
             }
           },
           "defaultConfiguration": "development"
